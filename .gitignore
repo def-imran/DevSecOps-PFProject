@@ -1,0 +1,8 @@
+# Terraform local providers and modules
+.terraform/
+
+# Terraform state and variable values
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json

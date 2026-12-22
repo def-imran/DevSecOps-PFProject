@@ -1,7 +1,0 @@
-bucket_name  = "B-01"
-region       = "europe-west4"
-zone         = "europe-west4-a"
-vm_name      = "VM-01"
-cluster_name = "GKC-01"
-network_name = "NET-01"
-subnet_name  = "SUBNET-01"

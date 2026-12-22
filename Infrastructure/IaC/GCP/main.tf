@@ -1,10 +1,10 @@
 terraform {
   required_providers {
-     google = {
+    google = {
       source  = "hashicorp/google"
       version = "~> 8.12.0"
+    }
   }
-}
 }
 
 provider "google" {
@@ -13,6 +13,11 @@ provider "google" {
   zone    = var.zone
 }
 
-resource "google_compute_instance" "vm-1" {
-    name = var.vm_name
+resource "google_artifact_registry_repository" "ar-docker" {
+  location      = var.region
+  repository_id = var.docker_repository_name
+  description   = "Repository for Docker images"
+  format        = "DOCKER"
 }
+
+

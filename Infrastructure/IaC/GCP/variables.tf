@@ -1,5 +1,10 @@
-variable "bucket_name" {
-  description = "Name of the Google Cloud Storage bucket."
+variable "docker_repository_name" {
+  description = "Artifact Registry repository for Docker images."
+  type        = string
+}
+
+variable "vm_repository_name" {
+  description = "Artifact Registry repository for exported VM image files."
   type        = string
 }
 
