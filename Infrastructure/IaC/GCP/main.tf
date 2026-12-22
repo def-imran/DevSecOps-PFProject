@@ -13,3 +13,6 @@ provider "google" {
   zone    = var.zone
 }
 
+resource "google_compute_instance" "vm-1" {
+    name = var.vm_name
+}
