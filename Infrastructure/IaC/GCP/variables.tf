@@ -1,27 +1,34 @@
 variable "bucket_name" {
-  type = string
+  description = "Name of the Google Cloud Storage bucket."
+  type        = string
 }
 
 variable "region" {
-  type = string
+  description = "Default region for the Google Cloud provider."
+  type        = string
 }
 
 variable "zone" {
-  type = string
+  description = "Default zone within the selected Google Cloud region."
+  type        = string
 }
 
 variable "vm_name" {
-  type = string
+  description = "Name of the virtual machine."
+  type        = string
 }
 
 variable "cluster_name" {
-  type = string
+  description = "Name of the cluster."
+  type        = string
 }
 
 variable "network_name" {
-  type = string
+  description = "Name of the VPC network."
+  type        = string
 }
 
 variable "subnet_name" {
-  type = string
+  description = "Name of the subnet within the VPC network."
+  type        = string
 }
