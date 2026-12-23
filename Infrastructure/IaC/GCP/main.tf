@@ -20,4 +20,20 @@ resource "google_artifact_registry_repository" "ar-docker" {
   format        = "DOCKER"
 }
 
+resource "google_compute_instance" "vm-gatling"{
+  name = var.vm_name
+  machine_type = "e2-medium"
+
+  boot_disk {
+    initialize_params {
+      image = "projects/devsecops-pfproject/global/images/gatling-custom-image"
+      size = 20
+    }
+  }
+
+  network_interface {
+    network = "default"
+  }
+}
+
 
