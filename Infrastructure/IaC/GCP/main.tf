@@ -13,6 +13,24 @@ provider "google" {
   zone    = var.zone
 }
 
+resource "google_compute_network" "vpc_network" {
+  name                    = var.network_name
+  auto_create_subnetworks = false
+}
+
+resource "google_compute_subnetwork" "private_container_subnet" {
+  name          = var.private_subnet_name
+  ip_cidr_range = "10.0.1.0/24"
+
+  secondary_ip_range {
+    range_name    = "secondary-gke-range"
+    ip_cidr_range = "10.1.0.0/16"
+  }
+
+  region  = var.region
+  network = google_compute_network.vpc_network.id
+}
+
 resource "google_artifact_registry_repository" "ar-docker" {
   location      = var.region
   repository_id = var.docker_repository_name
@@ -20,14 +38,14 @@ resource "google_artifact_registry_repository" "ar-docker" {
   format        = "DOCKER"
 }
 
-resource "google_compute_instance" "vm-gatling"{
-  name = var.vm_name
+resource "google_compute_instance" "vm-gatling" {
+  name         = var.vm_name
   machine_type = "e2-medium"
 
   boot_disk {
     initialize_params {
       image = "projects/devsecops-pfproject/global/images/gatling-custom-image"
-      size = 20
+      size  = 20
     }
   }
 
@@ -37,3 +55,17 @@ resource "google_compute_instance" "vm-gatling"{
 }
 
 
+resource "google_container_cluster" "gke" {
+  name               = var.cluster_name
+  location           = var.zone
+  network            = "default"
+  initial_node_count = 1
+
+  node_config {
+    machine_type = "e2-medium"
+
+    labels = {
+      role = "webshop"
+    }
+  }
+}

@@ -3,10 +3,6 @@ variable "docker_repository_name" {
   type        = string
 }
 
-variable "vm_repository_name" {
-  description = "Artifact Registry repository for exported VM image files."
-  type        = string
-}
 
 variable "region" {
   description = "Default region for the Google Cloud provider."
@@ -33,7 +29,7 @@ variable "network_name" {
   type        = string
 }
 
-variable "subnet_name" {
+variable "private_subnet_name" {
   description = "Name of the subnet within the VPC network."
   type        = string
 }
