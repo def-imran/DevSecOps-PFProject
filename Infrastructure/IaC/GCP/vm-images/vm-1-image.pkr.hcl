@@ -1,5 +1,3 @@
-# Network still needs to be provided after network configuration
-
 packer {
   required_plugins {
     googlecompute = {
@@ -19,7 +17,19 @@ variable "zone"{
     default = "europe-west4-a"
 }
 
+variable "network_name" {
+    type    = string
+    default = "net-01"
+}
+
+variable "private_subnet_name" {
+    type    = string
+    default = "subnet-01"
+}
+
 source "googlecompute" "ubuntu"{
+    network = var.network_name
+    subnetwork = var.private_subnet_name
     project_id = var.project_id
     source_image_family = "ubuntu-2404-lts-amd64"
     source_image_project_id = ["ubuntu-os-cloud"] 

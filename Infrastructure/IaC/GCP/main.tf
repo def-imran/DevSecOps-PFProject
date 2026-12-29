@@ -31,6 +31,20 @@ resource "google_compute_subnetwork" "private_container_subnet" {
   network = google_compute_network.vpc_network.id
 }
 
+resource "google_compute_firewall" "rules" {
+  name        = "my-firewall-rule"
+  network     = "default"
+  description = "Creates firewall rule targeting tagged instances"
+
+  allow {
+    protocol = "tcp"
+    ports    = ["80", "443"]
+  }
+
+  source_ranges = ["0.0.0.0/0"]
+  target_tags   = ["web"]
+}
+
 resource "google_artifact_registry_repository" "ar-docker" {
   location      = var.region
   repository_id = var.docker_repository_name
@@ -50,7 +64,8 @@ resource "google_compute_instance" "vm-gatling" {
   }
 
   network_interface {
-    network = "default"
+    network    = google_compute_network.vpc_network.id
+    subnetwork = google_compute_subnetwork.private_container_subnet.id
   }
 }
 
@@ -58,7 +73,8 @@ resource "google_compute_instance" "vm-gatling" {
 resource "google_container_cluster" "gke" {
   name               = var.cluster_name
   location           = var.zone
-  network            = "default"
+  network            = google_compute_network.vpc_network.id
+  subnetwork         = google_compute_subnetwork.private_container_subnet.id
   initial_node_count = 1
 
   node_config {
