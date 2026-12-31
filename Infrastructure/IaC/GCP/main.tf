@@ -32,17 +32,15 @@ resource "google_compute_subnetwork" "private_container_subnet" {
 }
 
 resource "google_compute_firewall" "rules" {
-  name        = "my-firewall-rule"
-  network     = "default"
-  description = "Creates firewall rule targeting tagged instances"
+  name        = "vm-firewall-rule"
+  network     = "net-01"
+  description = "Creates firewall rule targeting gatling vm"
 
   allow {
-    protocol = "tcp"
-    ports    = ["80", "443"]
+    protocol = "https"
   }
 
   source_ranges = ["0.0.0.0/0"]
-  target_tags   = ["web"]
 }
 
 resource "google_artifact_registry_repository" "ar-docker" {
